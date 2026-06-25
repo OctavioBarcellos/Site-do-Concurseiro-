@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Painel de Provas</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Plano de aprovação</p>
+        <h1>Cronômetros e incidência das provas</h1>
+      </div>
+      <div class="today">
+        <span>Hoje</span>
+        <strong id="todayLabel"></strong>
+      </div>
+    </header>
+
+    <main>
+      <section class="summary" aria-label="Resumo dos concursos">
+        <div class="focus-panel">
+          <p class="eyebrow">Prioridade máxima</p>
+          <h2>EsPCEx no radar</h2>
+          <p>
+            Contagem regressiva destacada, matérias ordenadas por força de
+            cobrança e conteúdos quentes para guiar revisão.
+          </p>
+          <div class="focus-countdown" id="focusCountdown"></div>
+        </div>
+        <div class="quick-stats" id="quickStats"></div>
+      </section>
+
+      <section class="controls" aria-label="Controles">
+        <div class="search-wrap">
+          <span aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="Buscar concurso, matéria ou conteúdo" />
+        </div>
+        <div class="tabs" id="statusTabs" role="tablist" aria-label="Filtro de status">
+          <button class="tab active" data-status="todos">Todos</button>
+          <button class="tab" data-status="confirmado">Confirmados</button>
+          <button class="tab" data-status="estimado">Alvos de estudo</button>
+          <button class="tab" data-status="aguardando">Aguardando dados</button>
+        </div>
+      </section>
+
+      <section class="contest-grid" id="contestGrid" aria-label="Concursos"></section>
+
+      <section class="analysis radar-section">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">Radar de editais</p>
+            <h2>Bot de concursos de ensino médio</h2>
+          </div>
+          <p>
+            Monitoramento focado em nível médio, sem cargos técnicos ou
+            superiores, e sem prefeituras fora da Grande Porto Alegre.
+          </p>
+        </div>
+        <div id="radarPanel"></div>
+      </section>
+
+      <section class="analysis">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">Mapa de calor</p>
+            <h2>Incidência por concurso</h2>
+          </div>
+          <p>
+            Os percentuais são uma base inicial editável, feita para virar um
+            painel de estudo quando você enviar as provas/links restantes.
+          </p>
+        </div>
+        <div class="heatmap" id="heatmap"></div>
+      </section>
+    </main>
+
+    <dialog id="detailDialog">
+      <button class="icon-btn close" id="closeDialog" aria-label="Fechar">×</button>
+      <div id="dialogContent"></div>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
