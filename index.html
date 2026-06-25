@@ -15,6 +15,7 @@
       <div class="today">
         <span>Hoje</span>
         <strong id="todayLabel"></strong>
+        <button id="addContestBtn">+</button>
       </div>
     </header>
 
@@ -51,7 +52,7 @@
         <div class="section-title">
           <div>
             <p class="eyebrow">Radar de editais</p>
-            <h2>Bot de concursos de ensino médio</h2>
+           <h2>Bancas de Concurso</h2>
           </div>
           <p>
             Monitoramento focado em nível médio, sem cargos técnicos ou
@@ -80,6 +81,20 @@
       <button class="icon-btn close" id="closeDialog" aria-label="Fechar">×</button>
       <div id="dialogContent"></div>
     </dialog>
+
+    <dialog id="addDialog">
+  <form id="addForm">
+    <h3>Novo concurso</h3>
+
+    <input id="contestName" placeholder="Nome do concurso" required />
+    <input id="contestDate" type="datetime-local" required />
+
+    <textarea id="contestSubjects" placeholder="Matérias separadas por vírgula" required></textarea>
+
+    <button type="submit">Adicionar</button>
+    <button type="button" id="closeAdd">Cancelar</button>
+  </form>
+</dialog>
 
     <script src="app.js"></script>
   </body>

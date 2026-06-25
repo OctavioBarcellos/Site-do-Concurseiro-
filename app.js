@@ -20,6 +20,7 @@ const contests = [
       { name: "Redação", score: 8, contents: [["Tese", 82], ["Repertório", 76], ["Coesão", 70]] }
     ]
   },
+
   {
     id: "esa",
     name: "ESA",
@@ -39,6 +40,7 @@ const contests = [
       { name: "Redação", score: 10, contents: [["Argumentação", 86], ["Norma-padrão", 78], ["Estrutura", 71]] }
     ]
   },
+
   {
     id: "policia-penal-rs",
     name: "Polícia Penal RS",
@@ -58,6 +60,7 @@ const contests = [
       { name: "Informática", score: 10, contents: [["Segurança", 75], ["Office", 68], ["Internet", 64]] }
     ]
   },
+
   {
     id: "ipe-prev-rs",
     name: "IPE Prev RS",
@@ -76,6 +79,7 @@ const contests = [
       { name: "Direito Administrativo", score: 14, contents: [["Atos administrativos", 80], ["Licitações", 70], ["Servidores", 68]] }
     ]
   },
+
   {
     id: "nave-brasil",
     name: "Nave Brasil",
@@ -93,6 +97,7 @@ const contests = [
       { name: "Informática", score: 14, contents: [["Internet", 78], ["Segurança", 74], ["Planilhas", 66]] }
     ]
   },
+
   {
     id: "ufs",
     name: "Vestibular UFS",
@@ -113,6 +118,7 @@ const contests = [
   }
 ];
 
+const dynamicContests = [...contests];
 const extraContentBank = {
   espcex: {
     "Matemática": [["Equações", 83], ["Inequações", 80], ["Logaritmos", 76], ["Análise combinatória", 74], ["Probabilidade", 72], ["Geometria espacial", 70], ["Geometria analítica", 68], ["Números complexos", 64], ["Polinômios", 62], ["Matrizes e determinantes", 60]],
@@ -414,46 +420,51 @@ function renderRadar() {
   const radar = document.getElementById("radarPanel");
   if (!radar) return;
 
+  const bancas = [
+    { nome: "CEBRASPE", url: "https://www.cebraspe.org.br/" },
+    { nome: "FUNDATEC", url: "https://www.fundatec.org.br/" },
+    { nome: "FGV", url: "https://www.fgv.br/" },
+    { nome: "VUNESP", url: "https://www.vunesp.com.br/" },
+    { nome: "IBFC", url: "https://www.ibfc.org.br/" },
+    { nome: "AOCP", url: "https://www.institutoaocp.org.br/" },
+    { nome: "CONSULPLAN", url: "https://www.consulplan.net/" },
+    { nome: "IDECAN", url: "https://www.idecan.org.br/" }
+  ];
+
   radar.innerHTML = `
-    <div class="radar-layout">
-      <div class="radar-rules">
-        <h3>Filtros do bot</h3>
-        <ul>
-          <li>Somente concursos públicos de nível médio.</li>
-          <li>Excluir cargos de nível técnico e superior.</li>
-          <li>Excluir prefeituras, exceto Grande Porto Alegre.</li>
-          <li>Avisar quando abrir edital novo.</li>
-          <li>Avisar quando faltarem 7 dias para encerrar inscrições.</li>
-        </ul>
-        <button class="open-detail" id="enableNotifications">Ativar notificações no navegador</button>
-      </div>
-      <div class="radar-alerts">
-        <h3>Alertas</h3>
-        ${radarAlerts.map((alert) => `
-          <article class="radar-alert ${alert.level}">
-            <span class="badge ${alert.status === "ativo" ? "confirmado" : "estimado"}">${alert.status}</span>
-            <strong>${alert.title}</strong>
-            <p>${alert.note}</p>
-            <div class="radar-links">
-              ${alert.signup ? `<a href="${alert.signup}" target="_blank" rel="noreferrer">Inscrição</a>` : ""}
-              ${alert.edital ? `<a href="${alert.edital}" target="_blank" rel="noreferrer">Edital</a>` : ""}
-            </div>
-          </article>
-        `).join("")}
-      </div>
-    </div>
-    <div class="board-grid">
-      ${monitoredBoards.map((board) => `
-        <article class="board-card">
-          <strong>${board.name}</strong>
-          <span>${board.site.replace("https://", "")}</span>
-          <div>
-            <a href="${board.search}" target="_blank" rel="noreferrer">Ver concursos</a>
-          </div>
-        </article>
-      `).join("")}
+    <div class="radar-bancas">
+      <h3>Bancas organizadoras</h3>
+
+      <input 
+        type="text" 
+        id="bancaSearch" 
+        placeholder="Buscar banca..." 
+        class="banca-search"
+      />
+
+     <div class="bank-grid">
+  ${bancas.map((b) => `
+    <a class="bank-card" href="${b.url}" target="_blank" rel="noreferrer">
+      <strong>${b.nome}</strong>
+      <span>Ver provas e edital</span>
+    </a>
+  `).join("")}
+</div>
     </div>
   `;
+
+  const input = document.getElementById("bancaSearch");
+  const list = document.getElementById("bancaList");
+
+  input.addEventListener("input", (e) => {
+    const value = e.target.value.toLowerCase();
+
+    list.querySelectorAll("li").forEach((item) => {
+      const text = item.textContent.toLowerCase();
+      item.style.display = text.includes(value) ? "block" : "none";
+    });
+  });
+}
 
   const notificationButton = document.getElementById("enableNotifications");
   notificationButton?.addEventListener("click", async () => {
@@ -469,7 +480,7 @@ function renderRadar() {
       });
     }
   });
-}
+
 
 function openDetail(id) {
   const contest = contests.find((item) => item.id === id);
@@ -556,7 +567,58 @@ function renderAll() {
   renderRadar();
   renderTimers();
 }
+const addBtn = document.getElementById("addContestBtn");
+const addDialog = document.getElementById("addDialog");
 
+if (addBtn && addDialog) {
+  addBtn.addEventListener("click", () => {
+    addDialog.showModal();
+  });
+}
+
+const closeAdd = document.getElementById("closeAdd");
+
+if (closeAdd && addDialog) {
+  closeAdd.addEventListener("click", () => {
+    addDialog.close();
+  });
+}
+
+const addForm = document.getElementById("addForm");
+
+if (addForm && addDialog) {
+  addForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const name = document.getElementById("contestName").value;
+    const date = document.getElementById("contestDate").value;
+    const subjectsInput = document.getElementById("contestSubjects").value;
+
+    const subjects = subjectsInput.split(",").map((s) => ({
+      name: s.trim(),
+      score: 10,
+      contents: []
+    }));
+
+    const newContest = {
+      id: name.toLowerCase().replace(/\s/g, "-"),
+      name,
+      fullName: name,
+      examDate: date,
+      dateLabel: "Novo",
+      status: "estimado",
+      priority: 3,
+      board: "Personalizado",
+      source: "Criado por você",
+      subjects
+    };
+
+    contests.push(newContest);
+
+    renderAll();
+    addDialog.close();
+  });
+}
 bindEvents();
 renderAll();
 setInterval(renderTimers, 1000);

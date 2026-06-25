@@ -625,3 +625,72 @@ dialog::backdrop {
     min-width: 760px;
   }
 }
+.banca-search {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.banca-lista {
+  list-style: none;
+  padding: 0;
+}
+
+.banca-lista li {
+  padding: 6px 0;
+}
+
+.banca-lista a {
+  text-decoration: none;
+}
+#addContestBtn {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+  background: #111;
+  color: white;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+#addContestBtn:hover {
+  transform: scale(1.05);
+}
+.bank-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.bank-card {
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  border-radius: 10px;
+  background: #1f2937;
+  color: white;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.bank-card:hover {
+  transform: translateY(-2px);
+  background: #111827;
+}
+
+.bank-card strong {
+  font-size: 14px;
+}
+
+.bank-card span {
+  font-size: 12px;
+  opacity: 0.7;
+}
